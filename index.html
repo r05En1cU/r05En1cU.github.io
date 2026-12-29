@@ -999,7 +999,7 @@
       /* 在这里填入后端/转发服务给出的匿名接口地址（不要直接写邮箱），例如：
          - FormSubmit 激活后的随机串接口：https://formsubmit.co/ajax/xxxxxxxxxxxx
          - Formspree / Web3Forms / Cloudflare Worker 转发接口 */
-      formEndpoint: "",
+      formEndpoint: "https://r05en-contact.r05en.workers.dev",
       bio: "广工大集成电路学院本科在读\n集成电路 / EDA / LLM - Agentic · 偶尔拧魔方",
       now: "近期关注 3D EDA 与图论相关方向。",
       footerMeta: "广州 · UTC+8 · 更新于 2026-12-29",
@@ -1520,7 +1520,12 @@
           const res = await fetch(SITE_DATA.formEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({ _subject: subject, name: sender, message, _template: "table", _captcha: "false" })
+            body: JSON.stringify({
+              _subject: subject,
+              name: sender,
+              message,
+              _honey: (document.querySelector('input[name="_honey"]') || {}).value || ""
+            })
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || data.success === "false") {
