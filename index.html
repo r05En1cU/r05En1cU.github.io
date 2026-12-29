@@ -290,8 +290,17 @@
     }
     .friend-row:hover { background: var(--tint); }
     .friend-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font: 600 15px/1.4 var(--font-sans);
       color: var(--ink);
+    }
+    .friend-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+      flex-shrink: 0;
     }
     .friend-desc {
       font-size: 14px;
@@ -1000,6 +1009,7 @@
       friends: [
         {
           name: "Tech Echo Collective",
+          icon: "techecho-mark.svg",
           href: "https://techecho.org/",
           urlText: "techecho.org",
           desc: "科学与工程交流社区与多语言论坛。"
@@ -1225,7 +1235,10 @@
           target: "_blank",
           rel: "noopener noreferrer"
         }, [
-          el("span", { className: "friend-name", textContent: item.name }),
+          el("span", { className: "friend-name" }, [
+            item.icon ? el("img", { className: "friend-icon", src: item.icon, alt: "" }) : null,
+            document.createTextNode(item.name)
+          ]),
           el("span", { className: "friend-desc", textContent: item.desc || "" }),
           el("span", { className: "friend-url", textContent: item.urlText || item.href })
         ])
