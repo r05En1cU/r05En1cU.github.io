@@ -46,9 +46,9 @@
     ::selection { background: var(--accent); color: var(--ink); }
 
     .page {
-      max-width: 1040px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 36px max(40px, env(safe-area-inset-right)) max(72px, calc(env(safe-area-inset-bottom) + 40px)) max(40px, env(safe-area-inset-left));
+      padding: 32px max(clamp(20px, 4vw, 48px), env(safe-area-inset-right)) max(64px, calc(env(safe-area-inset-bottom) + 40px)) max(clamp(20px, 4vw, 48px), env(safe-area-inset-left));
     }
 
     /* 顶部栏：只有这一条主分隔线 */
@@ -91,7 +91,7 @@
 
     /* 概览页：留白为主，结构清晰 */
     .hero {
-      padding: 48px 0 44px;
+      padding: 40px 0 34px;
       display: flex;
       align-items: flex-start;
       gap: 28px 36px;
@@ -188,8 +188,8 @@
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 48px 56px;
-      padding-top: 32px;
+      gap: 40px 64px;
+      padding-top: 28px;
       border-top: 1px solid var(--rule);
     }
     .col-head {
