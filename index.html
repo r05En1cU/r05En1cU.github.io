@@ -468,68 +468,85 @@
       flex-shrink: 0;
     }
 
-    /* 笔记列表与正文 */
-    .note-list { border-top: 1px solid var(--ink); }
-    .note-item { border-bottom: 1px solid var(--rule); }
-    .note-trigger {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      padding: 18px 0;
+    /* 笔记卡片网格（与项目卡片视觉语言统一） */
+    .note-list {
       display: grid;
-      grid-template-columns: 112px minmax(0, 1fr) 128px;
-      gap: 6px 20px;
-      align-items: baseline;
-      text-align: left;
-      cursor: pointer;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 20px;
+      margin-top: 8px;
     }
-    .note-trigger:hover { background: var(--tint); }
-    .note-date {
-      font: 400 14px/1.4 var(--font-mono);
-      color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
+    .note-card {
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .note-card:hover { background: #FFFFFF; }
+    .note-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 12px;
     }
     .note-title {
-      font: 600 15px/1.45 var(--font-sans);
+      font: 600 16px/1.35 var(--font-sans);
       color: var(--ink);
-      display: inline;
-      padding-bottom: 1px;
     }
-    .note-trigger[aria-expanded="true"] .note-title {
-      box-shadow: inset 0 -2px 0 var(--accent);
+    .note-date {
+      font: 400 14px/1.3 var(--font-mono);
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .note-summary {
-      display: block;
-      margin-top: 4px;
       font-size: 14px;
-      color: var(--ink-3);
-      max-width: 62ch;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+    .note-card-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 14px;
     }
     .note-read {
-      font: 400 14px/1.4 var(--font-sans);
+      font: 400 14px/1.3 var(--font-sans);
       color: var(--ink-3);
-      text-align: right;
       font-variant-numeric: tabular-nums;
     }
+    .note-cta {
+      font: 500 14px/1 var(--font-sans);
+      color: var(--accent-strong);
+    }
+    .note-card:hover .note-cta {
+      box-shadow: inset 0 -1px 0 var(--accent-strong);
+    }
     .note-body {
-      background: var(--surface);
-      padding: 22px 24px 24px 132px;
-    }
-    .note-body p {
-      max-width: 62ch;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
       color: var(--ink-2);
-      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.75;
     }
+    .note-body p { margin-bottom: 10px; }
     .note-body p:last-child { margin-bottom: 0; }
     .note-body pre {
-      margin: 14px 0;
+      margin: 12px 0;
       background: #171B20;
       color: #E4E8ED;
       font: 14px/1.75 var(--font-mono);
-      padding: 14px 16px;
+      padding: 12px 14px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      max-width: 68ch;
     }
 
     /* 经历工作树 */
@@ -1336,25 +1353,30 @@
       const list = document.getElementById("notes-list");
 
       if (!items.length) {
-        list.replaceChildren(el("div", { className: "empty-state", textContent: "没有匹配的笔记。清空关键词即可查看全部。" }));
+        list.replaceChildren(el("div", {
+          className: "empty-state",
+          style: "grid-column: 1 / -1",
+          textContent: "没有匹配的笔记。清空关键词即可查看全部。"
+        }));
         return;
       }
 
       list.replaceChildren(...items.map(note => {
         if (note.pageUrl || note.href) {
           const isExternal = !note.pageUrl && note.href;
-          return el("article", { className: "note-item" }, [
-            el("a", {
-              className: "note-trigger",
-              href: note.pageUrl || note.href,
-              ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})
-            }, [
-              el("span", { className: "note-date", textContent: note.date }),
-              el("span", {}, [
-                el("span", { className: "note-title", textContent: note.title }),
-                el("span", { className: "note-summary", textContent: note.summary })
-              ]),
-              el("span", { className: "note-read", textContent: note.readTime || "阅读" })
+          return el("a", {
+            className: "note-card",
+            href: note.pageUrl || note.href,
+            ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})
+          }, [
+            el("div", { className: "note-card-head" }, [
+              el("h2", { className: "note-title", textContent: note.title }),
+              el("span", { className: "note-date", textContent: note.date })
+            ]),
+            el("p", { className: "note-summary", textContent: note.summary }),
+            el("div", { className: "note-card-foot" }, [
+              el("span", { className: "note-read", textContent: note.readTime || "独立文章" }),
+              el("span", { className: "note-cta", textContent: isExternal ? "查看原文" : "阅读全文" })
             ])
           ]);
         }
@@ -1362,24 +1384,25 @@
         const bodyNodes = (note.paragraphs || []).map(p => el("p", { textContent: p }));
         if (note.code) bodyNodes.push(el("pre", { textContent: note.code }));
 
-        return el("article", { className: "note-item" }, [
-          el("button", {
-            type: "button",
-            className: "note-trigger",
-            "aria-expanded": String(isOpen),
-            onClick: () => {
-              state.expandedNoteId = isOpen ? null : note.id;
-              renderNotes();
-            }
-          }, [
-            el("span", { className: "note-date", textContent: note.date }),
-            el("span", {}, [
-              el("span", { className: "note-title", textContent: note.title }),
-              el("span", { className: "note-summary", textContent: note.summary })
-            ]),
-            el("span", { className: "note-read", textContent: isOpen ? "收起" : note.readTime })
+        return el("article", { className: "note-card" }, [
+          el("div", { className: "note-card-head" }, [
+            el("h2", { className: "note-title", textContent: note.title }),
+            el("span", { className: "note-date", textContent: note.date })
           ]),
-          isOpen ? el("div", { className: "note-body" }, bodyNodes) : null
+          el("p", { className: "note-summary", textContent: note.summary }),
+          isOpen ? el("div", { className: "note-body" }, bodyNodes) : null,
+          el("div", { className: "note-card-foot" }, [
+            el("span", { className: "note-read", textContent: note.readTime || "" }),
+            el("button", {
+              type: "button",
+              className: "text-link",
+              textContent: isOpen ? "收起全文" : "展开阅读",
+              onClick: () => {
+                state.expandedNoteId = isOpen ? null : note.id;
+                renderNotes();
+              }
+            })
+          ])
         ]);
       }));
     }
