@@ -1,0 +1,1536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>r05en.lol</title>
+  <link rel="icon" type="image/svg+xml" href="avatar.svg">
+  <meta name="description" content="罗森（罗深源）的个人主页：项目、笔记与经历。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: "Barlow", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+      --font-cond: "Barlow Semi Condensed", "Barlow", "Noto Sans SC", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, Consolas, "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+
+      --bg: #F4F6F8;
+      --surface: #FFFFFF;
+      --ink: #14171A;
+      --ink-2: #434A52;
+      --ink-3: #5C636B;
+      --rule: #D3D8DE;
+      --tint: rgba(0, 0, 0, .05);
+
+      --accent: #D97757;
+      --accent-strong: #B25A3D;
+      --ok: #3E7D63;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; border-radius: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.65 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    ::selection { background: var(--accent); color: var(--ink); }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px max(40px, env(safe-area-inset-right)) max(72px, calc(env(safe-area-inset-bottom) + 40px)) max(40px, env(safe-area-inset-left));
+    }
+
+    /* 顶部栏：只有这一条主分隔线 */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand {
+      font: 600 16px/1 var(--font-mono);
+      letter-spacing: .01em;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 28px;
+    }
+    .nav button {
+      border: 0;
+      background: none;
+      padding: 6px 0;
+      font: 500 15px/1.3 var(--font-sans);
+      color: var(--ink-3);
+      cursor: pointer;
+    }
+    .nav button:hover { color: var(--ink); }
+    .nav button[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    /* 视图容器 */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* 概览页：留白为主，结构清晰 */
+    .hero {
+      padding: 48px 0 44px;
+      display: flex;
+      align-items: flex-start;
+      gap: 28px 36px;
+    }
+    .hero-avatar {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border: 3px solid var(--ink);
+      background: #FFFFFF;
+      flex-shrink: 0;
+      display: block;
+    }
+    .hero-content {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .hero-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+    }
+    .hero-title {
+      font: 500 clamp(34px, 5vw, 52px)/1.05 var(--font-sans);
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+    .hero-alias {
+      font: 400 16px/1.3 var(--font-sans);
+      color: var(--ink-3);
+    }
+    .hero-bio {
+      margin-top: 12px;
+      max-width: 56ch;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      white-space: pre-line;
+    }
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-left: 4px;
+    }
+    .text-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-2);
+      padding: 4px 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .text-link:hover {
+      color: var(--ink);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    /* 按钮 */
+    .btn {
+      height: 38px;
+      padding: 0 18px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font: 600 14px/1 var(--font-sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--tint); }
+    .btn.primary {
+      background: var(--accent-strong);
+      border: 1px solid var(--accent-strong);
+      color: #FFFFFF;
+    }
+    .btn.primary:hover {
+      background: #9C4B30;
+      border-color: #9C4B30;
+    }
+
+    /* 概览两栏：精选项目 / 最近笔记 */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .col-head h2 {
+      font: 700 17px/1.3 var(--font-sans);
+      color: var(--accent-strong);
+    }
+    .col-head .text-link {
+      font: 500 14px/1 var(--font-sans);
+      color: var(--ink);
+      padding: 6px 10px;
+      border: 1px solid var(--ink);
+      background: transparent;
+    }
+    .col-head .text-link:hover {
+      background: var(--tint);
+      box-shadow: none;
+    }
+    .preview-list {
+      display: grid;
+      gap: 20px;
+    }
+    .preview-item {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .preview-item:hover .preview-title {
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .preview-title {
+      font: 600 15px/1.4 var(--font-sans);
+      color: var(--ink);
+      padding-bottom: 1px;
+    }
+    .preview-meta {
+      font: 400 14px/1.4 var(--font-mono);
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .preview-desc {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-3);
+    }
+
+    /* 概览底部近况条 */
+    .now-strip {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+    }
+    .now-text {
+      color: var(--ink-2);
+      font-size: 15px;
+      max-width: 62ch;
+    }
+    .now-text strong {
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 10px;
+    }
+
+    /* 友链页面 */
+    .friends-grid {
+      border-top: 1px solid var(--ink);
+    }
+    .friend-row {
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr) auto;
+      gap: 6px 24px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .friend-row:hover { background: var(--tint); }
+    .friend-name {
+      font: 600 15px/1.4 var(--font-sans);
+      color: var(--ink);
+    }
+    .friend-desc {
+      font-size: 14px;
+      color: var(--ink-3);
+      min-width: 0;
+    }
+    .friend-url {
+      font: 400 14px/1.4 var(--font-mono);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .friend-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+      }
+      .friend-url { white-space: normal; overflow-wrap: anywhere; }
+    }
+
+    /* 子页面通用页头 */
+    .view-head {
+      padding: 40px 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+    .view-head h1 {
+      font: 500 28px/1.2 var(--font-sans);
+      letter-spacing: -.01em;
+    }
+    .view-desc {
+      margin-top: 6px;
+      color: var(--ink-3);
+      font-size: 15px;
+    }
+
+    /* 筛选按钮 */
+    .seg {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+    }
+    .seg button {
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink-3);
+      font: 500 14px/1 var(--font-sans);
+      cursor: pointer;
+    }
+    .seg button:hover { color: var(--ink); }
+    .seg button[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .seg button .seg-n {
+      margin-left: 5px;
+      font: 400 14px/1 var(--font-mono);
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .seg button[aria-pressed="true"] .seg-n { color: var(--ink-2); }
+
+    /* 搜索框 */
+    .input {
+      height: 36px;
+      width: min(260px, 100%);
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      background: transparent;
+      padding: 0 2px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .input::placeholder { color: var(--ink-3); }
+    .input:focus {
+      outline: none;
+      background: rgba(0, 0, 0, .04);
+      box-shadow: 0 2px 0 var(--accent);
+    }
+
+    /* 项目列表表格 */
+    .table-wrap { max-width: 100%; min-width: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      height: 36px;
+      text-align: left;
+      font: 500 14px/1.3 var(--font-sans);
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--ink);
+      padding-right: 16px;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    td {
+      padding: 16px 16px 16px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    th:last-child, td:last-child { padding-right: 0; }
+    th.r, td.r { text-align: right; }
+    td.nw, th.nw { white-space: nowrap; }
+    table.is-stacked td.nw { white-space: normal; }
+    tbody tr.data-row { cursor: pointer; }
+    tbody tr.data-row:hover { background: var(--tint); }
+    tbody tr.data-row[aria-expanded="true"] .row-name {
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .row-name { font-weight: 600; color: var(--ink); padding-bottom: 1px; }
+    .detail-row td {
+      padding: 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+    }
+    .detail-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: 16px 32px;
+    }
+    .detail-inner p { max-width: 62ch; color: var(--ink-2); }
+    .detail-meta { display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); align-content: start; }
+    .detail-meta strong { color: var(--ink); font-weight: 600; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+
+    /* 窄屏堆叠表格 */
+    table.is-stacked, table.is-stacked tbody, table.is-stacked tr, table.is-stacked td {
+      display: block;
+      width: 100%;
+    }
+    table.is-stacked thead { display: none; }
+    table.is-stacked tr.data-row { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    table.is-stacked tr.data-row td {
+      display: grid;
+      grid-template-columns: minmax(72px, 28%) minmax(0, 1fr);
+      gap: 4px 16px;
+      padding: 5px 0;
+      border: 0;
+      text-align: left;
+    }
+    table.is-stacked tr.data-row td::before {
+      content: attr(data-label);
+      color: var(--ink-3);
+      font: 500 14px/1.4 var(--font-sans);
+    }
+    table.is-stacked .detail-inner { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 420px) {
+      table.is-stacked tr.data-row td { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    }
+
+    /* 笔记列表与正文 */
+    .note-list { border-top: 1px solid var(--ink); }
+    .note-item { border-bottom: 1px solid var(--rule); }
+    .note-trigger {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 18px 0;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 128px;
+      gap: 6px 20px;
+      align-items: baseline;
+      text-align: left;
+      cursor: pointer;
+    }
+    .note-trigger:hover { background: var(--tint); }
+    .note-date {
+      font: 400 14px/1.4 var(--font-mono);
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .note-title {
+      font: 600 15px/1.45 var(--font-sans);
+      color: var(--ink);
+      display: inline;
+      padding-bottom: 1px;
+    }
+    .note-trigger[aria-expanded="true"] .note-title {
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .note-summary {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--ink-3);
+      max-width: 62ch;
+    }
+    .note-read {
+      font: 400 14px/1.4 var(--font-sans);
+      color: var(--ink-3);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .note-body {
+      background: var(--surface);
+      padding: 22px 24px 24px 132px;
+    }
+    .note-body p {
+      max-width: 62ch;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+    }
+    .note-body p:last-child { margin-bottom: 0; }
+    .note-body pre {
+      margin: 14px 0;
+      background: #171B20;
+      color: #E4E8ED;
+      font: 14px/1.75 var(--font-mono);
+      padding: 14px 16px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-width: 68ch;
+    }
+
+    /* 经历工作树 */
+    .timeline {
+      border-top: 1px solid var(--ink);
+      padding-top: 24px;
+    }
+    .wt-root {
+      position: relative;
+    }
+    .wt-node {
+      position: relative;
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 0 14px;
+      padding-bottom: 24px;
+    }
+    .wt-node:last-child { padding-bottom: 0; }
+    .wt-rail {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .wt-rail::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: var(--ink);
+    }
+    .wt-node:first-child .wt-rail::before { top: 10px; }
+    .wt-node.is-end .wt-rail::before { bottom: calc(100% - 10px); }
+    .wt-dot {
+      position: relative;
+      z-index: 1;
+      width: 10px;
+      height: 10px;
+      margin-top: 6px;
+      background: var(--ink);
+      border: 2px solid var(--bg);
+      box-sizing: content-box;
+      margin-left: 0;
+    }
+    .wt-dot.active {
+      background: var(--accent-strong);
+    }
+    .wt-body {
+      min-width: 0;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wt-node:last-child .wt-body {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+    .wt-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+    }
+    .wt-period {
+      font: 400 14px/1.4 var(--font-mono);
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      margin-left: auto;
+    }
+    .tl-role { font: 600 15px/1.4 var(--font-sans); color: var(--ink); }
+    .tl-org { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+    .tl-tag {
+      font: 500 14px/1 var(--font-mono);
+      color: var(--accent-strong);
+    }
+    .tl-desc { margin-top: 6px; color: var(--ink-2); max-width: 62ch; font-size: 14px; line-height: 1.65; }
+
+    /* 子分支（挂在主干下的项目节点） */
+    .wt-branches {
+      margin-top: 16px;
+      padding-left: 22px;
+      border-left: 2px solid var(--rule);
+      display: grid;
+      gap: 16px;
+    }
+    .wt-branch {
+      position: relative;
+    }
+    .wt-branch::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 11px;
+      width: 14px;
+      height: 2px;
+      background: var(--rule);
+    }
+    .wt-branch::after {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      background: var(--ink);
+    }
+    .wt-branch-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      padding-left: 8px;
+    }
+    .wt-branch .tl-desc { padding-left: 8px; }
+    @media (max-width: 640px) {
+      .wt-period { margin-left: 0; width: 100%; }
+      .wt-branches { padding-left: 18px; }
+      .wt-branch::before { left: -18px; width: 10px; }
+    }
+
+    .timeline-extra {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+    .timeline-extra h2 {
+      font: 700 17px/1.3 var(--font-sans);
+      color: var(--accent-strong);
+      margin-bottom: 14px;
+    }
+    .kv-list {
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .kv-item {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+    }
+    .kv-key { color: var(--ink-3); }
+    .kv-val { color: var(--ink-2); min-width: 0; }
+    .plain-list {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+    @media (max-width: 820px) {
+      .timeline-extra { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .contact-block {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px 32px;
+    }
+    .contact-block h2 { font: 600 16px/1.3 var(--font-sans); }
+    .contact-block p { margin-top: 4px; color: var(--ink-3); font-size: 14px; }
+    .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .toast {
+      font-size: 14px;
+      color: var(--ok);
+      font-weight: 500;
+    }
+    .empty-state {
+      padding: 28px 0;
+      color: var(--ink-3);
+      font-size: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* 底部留言窗口 */
+    .msg-panel {
+      margin-top: 56px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      padding: 24px;
+    }
+    .msg-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 16px;
+      margin-bottom: 18px;
+    }
+    .msg-head h2 {
+      font: 700 17px/1.3 var(--font-sans);
+      color: var(--accent-strong);
+    }
+    .msg-hint {
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+    .msg-form {
+      display: grid;
+      gap: 14px;
+    }
+    .msg-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+    .msg-field {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+    .msg-field label {
+      font: 500 14px/1.2 var(--font-sans);
+      color: var(--ink-2);
+    }
+    .msg-input, .msg-textarea {
+      width: 100%;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      padding: 9px 11px;
+      font: 400 14px/1.5 var(--font-sans);
+      color: var(--ink);
+    }
+    .msg-input::placeholder, .msg-textarea::placeholder { color: var(--ink-3); }
+    .msg-input:focus, .msg-textarea:focus {
+      outline: none;
+      border-color: var(--accent-strong);
+      background: #FFFFFF;
+    }
+    .msg-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .msg-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+    .msg-status {
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .msg-status.ok { color: var(--ok); font-weight: 500; }
+    .msg-status.err { color: #B5483D; font-weight: 500; }
+    @media (max-width: 640px) {
+      .msg-row { grid-template-columns: minmax(0, 1fr); }
+      .msg-panel { padding: 18px; }
+    }
+
+    /* 页脚 */
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 820px) {
+      .overview-grid, .detail-inner { grid-template-columns: minmax(0, 1fr); }
+      .overview-grid { gap: 40px; }
+      .note-trigger { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .note-read { text-align: left; }
+      .note-body { padding: 18px; }
+      .tl-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page {
+        padding-top: 24px;
+        padding-bottom: 56px;
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+      .hero { padding: 32px 0 32px; flex-direction: column; gap: 20px; }
+      .hero-avatar { width: 88px; height: 88px; }
+      .view-head { padding: 32px 0 20px; }
+    }
+    @media (pointer: coarse) {
+      .btn, .nav button, .seg button, .text-link { min-height: 44px; align-items: center; display: inline-flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="#overview" data-route="overview">r05en.lol</a>
+      <nav class="nav" aria-label="主导航">
+        <button type="button" data-route="overview" aria-current="page">概览</button>
+        <button type="button" data-route="projects">项目</button>
+        <button type="button" data-route="notes">笔记</button>
+        <button type="button" data-route="timeline">经历</button>
+        <button type="button" data-route="friends">友链</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 视图 1：概览首页 -->
+      <section class="view active" id="view-overview" aria-label="概览">
+        <div class="hero">
+          <img class="hero-avatar" src="avatar.svg" alt="罗森的头像">
+          <div class="hero-content">
+            <div class="hero-title-row">
+              <h1 class="hero-title" id="hero-title">罗森</h1>
+              <span class="hero-alias" id="hero-alias">Rosen · 罗深源</span>
+            </div>
+            <p class="hero-bio" id="hero-bio"></p>
+            <div class="hero-actions">
+              <button type="button" class="btn primary" id="hero-msg-btn">给我留句话</button>
+              <div class="social-links" id="social-links"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div>
+            <div class="col-head">
+              <h2>精选项目</h2>
+              <button type="button" class="text-link" data-route="projects">查看全部</button>
+            </div>
+            <div class="preview-list" id="overview-projects"></div>
+          </div>
+          <div>
+            <div class="col-head">
+              <h2>最近笔记</h2>
+              <button type="button" class="text-link" data-route="notes">查看全部</button>
+            </div>
+            <div class="preview-list" id="overview-notes"></div>
+          </div>
+        </div>
+
+        <div class="now-strip">
+          <p class="now-text" id="now-summary"></p>
+          <button type="button" class="text-link" data-route="timeline">完整经历与联系</button>
+        </div>
+      </section>
+
+      <!-- 视图 2：项目 -->
+      <section class="view" id="view-projects" aria-label="项目">
+        <div class="view-head">
+          <div>
+            <h1>项目与实验</h1>
+            <p class="view-desc">公开项目、工具与原型 · 点击行展开详情</p>
+          </div>
+          <div class="seg" role="group" aria-label="按类型筛选项目" id="project-filters"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>说明</th>
+                <th class="r">年份</th>
+                <th class="r">状态</th>
+              </tr>
+            </thead>
+            <tbody id="projects-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 视图 3：笔记 -->
+      <section class="view" id="view-notes" aria-label="笔记">
+        <div class="view-head">
+          <div>
+            <h1>笔记与文章</h1>
+            <p class="view-desc">踩坑记录、做法复盘与短篇随笔</p>
+          </div>
+          <input class="input" id="notes-search" type="search" placeholder="搜索标题或内容" aria-label="搜索笔记">
+        </div>
+        <div class="note-list" id="notes-list"></div>
+      </section>
+
+      <!-- 视图 4：经历与联系 -->
+      <section class="view" id="view-timeline" aria-label="经历">
+        <div class="view-head">
+          <div>
+            <h1>经历</h1>
+            <p class="view-desc">教育主干与项目分支 · 技能与奖项</p>
+          </div>
+        </div>
+        <div class="timeline" id="timeline-list"></div>
+
+        <div class="timeline-extra">
+          <div>
+            <h2>技能与工具</h2>
+            <div class="kv-list" id="skills-list"></div>
+          </div>
+          <div>
+            <h2>奖项与其他</h2>
+            <div class="plain-list" id="awards-list"></div>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <div>
+            <h2>联系我</h2>
+            <p id="contact-email-text">广州 · UTC+8 · 通常 1–2 天内回复，请通过下方留言窗口联系</p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn primary" id="contact-msg-btn">写留言</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 5：友链 -->
+      <section class="view" id="view-friends" aria-label="友链">
+        <div class="view-head">
+          <div>
+            <h1>友链</h1>
+            <p class="view-desc">朋友站点与相关服务 · 互换请留言</p>
+          </div>
+        </div>
+        <div class="friends-grid" id="friends-list"></div>
+      </section>
+    </main>
+
+    <section class="msg-panel" id="msg-panel" aria-labelledby="msg-heading">
+      <div class="msg-head">
+        <h2 id="msg-heading">给我留句话</h2>
+        <span class="msg-hint">消息将直接转发至站长收件箱</span>
+      </div>
+      <form class="msg-form" id="msg-form" action="#" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="msg-row">
+          <div class="msg-field">
+            <label for="msg-subject">主题</label>
+            <input class="msg-input" id="msg-subject" name="_subject" type="text" required placeholder="例如：项目交流 / 打个招呼">
+          </div>
+          <div class="msg-field">
+            <label for="msg-name">署名</label>
+            <input class="msg-input" id="msg-name" name="name" type="text" required placeholder="你的称呼（如需回复请留下联系方式）">
+          </div>
+        </div>
+        <div class="msg-field">
+          <label for="msg-body">内容</label>
+          <textarea class="msg-textarea" id="msg-body" name="message" required placeholder="想说什么写在这里"></textarea>
+        </div>
+        <div class="msg-foot">
+          <button type="submit" class="btn primary" id="msg-submit">发送消息</button>
+          <span class="msg-status" id="msg-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <span>r05en.lol</span>
+      <span id="footer-meta"></span>
+    </footer>
+  </div>
+
+  <script>
+    /* 在这里修改所有内容 */
+    const SITE_DATA = {
+      name: "罗森",
+      alias: "Rosen · 罗深源",
+      domain: "r05en.lol",
+      /* 在这里填入后端/转发服务给出的匿名接口地址（不要直接写邮箱），例如：
+         - FormSubmit 激活后的随机串接口：https://formsubmit.co/ajax/xxxxxxxxxxxx
+         - Formspree / Web3Forms / Cloudflare Worker 转发接口 */
+      formEndpoint: "",
+      bio: "广工大集成电路学院本科在读\n集成电路 / EDA / LLM - Agentic · 偶尔拧魔方",
+      now: "近期关注 3D EDA 与图论相关方向。",
+      footerMeta: "广州 · UTC+8 · 更新于 2026-12-29",
+      links: [
+        { label: "GitHub", href: "https://github.com/r05En1cU" }
+      ],
+      friends: [
+        {
+          name: "AWMC",
+          href: "https://api.awmc-codex.cc",
+          urlText: "api.awmc-codex.cc",
+          desc: "相关 API 与服务入口。"
+        }
+      ],
+      projects: [
+        {
+          id: "photonic-det",
+          name: "光电混合实时目标检测系统",
+          category: "光电与 IC",
+          summary: "基于曦智 LTSimulator 实现光电分工、INT4 混合量化与 120 帧回放验证（集创赛华南二等奖）。",
+          status: "华南二等奖",
+          year: "2026",
+          stack: "PyTorch / LTSimulator / Docker / ConvNeXtV2",
+          detail: "面向传送带分拣与固定工位计数场景，将定位与分类解耦并按光电边界划定量化（INT4 权重占 96.43%）。通过 W4A32 → W4A8 → W4A4 渐进 QAT 与知识蒸馏，W4A4 商品 Top-1 76.66%、macro-F1 74.53%（保留 FP32 的 93.47%）；实现 im2col 分块光侧接口与零点校正，完成 120 帧局部光电回放验证。",
+          demoUrl: "",
+          repoUrl: ""
+        },
+        {
+          id: "icu-mujica",
+          name: "ICU-MUJICA",
+          category: "AI 与 Agent",
+          summary: "RTL 自动生成与验证的多 Agent 系统，基于契约解耦与 iverilog 闭环校验。",
+          status: "迭代中",
+          year: "2026",
+          stack: "LangGraph / FastAPI / Pydantic v2 / iverilog / Docker",
+          detail: "采用 Parser / Generator / Verify 三服务协同架构，仅 Parser 对外暴露。以 Pydantic v2 定义 SpecReg 设计契约，Verify 只依赖契约实现生成与验证解耦。已完成静态契约核查、iverilog 编译校验与 6 类场景验收，提供 Gradio 控制台；基于 cocotb 的动态仿真仍在开发中。",
+          demoUrl: "",
+          repoUrl: "https://github.com/r05En1cU/ICU-MUJICA"
+        },
+        {
+          id: "braun-schematic-web",
+          name: "braun-schematic-web",
+          category: "工具实验",
+          summary: "把论文、算法和形式化系统做成 Braun 说明书风格单文件讲解页的 Agent Skill。",
+          status: "开源 · 9★",
+          year: "2026",
+          stack: "Agent Skill / HTML / CSS / SVG / KaTeX",
+          detail: "由算符级计算图（框里写算式、线是真实数据流）、LADR 风格讲义和点击展开的术语组成。单文件零外部依赖，适配 360–2560 全尺寸无横向滚动条；本主页也采用同一套视觉规范。",
+          demoUrl: "",
+          repoUrl: "https://github.com/r05En1cU/braun-schematic-web"
+        }
+      ],
+      projectCategories: ["全部", "光电与 IC", "AI 与 Agent", "工具实验"],
+      notes: [
+        {
+          id: "wx-confidence",
+          date: "2026-12-22",
+          title: "中国的模型失掉自信力了吗",
+          summary: "从公开的文字上看起来，两年以前，我们是总自夸着中国人聪明的……",
+          readTime: "预计阅读 7 分钟",
+          pageUrl: "articles/wx-confidence.html"
+        }
+      ],
+      timeline: [
+        {
+          period: "2024.09 — 至今",
+          active: true,
+          branch: "main",
+          role: "本科在读（大三）",
+          org: "广东工业大学 集成电路学院",
+          desc: "电气信息类（集成电路设计与集成系统）；主修数字/模拟电路原理、数字/模拟集成电路设计。",
+          children: [
+            {
+              period: "2026.04 — 2026.07",
+              branch: "feat/photonic",
+              role: "光电混合实时目标检测系统",
+              org: "队长 · 独立完成",
+              desc: "第十届（2026）全国大学生集成电路创新创业大赛“曦智”企业命题，获华南赛区二等奖。"
+            },
+            {
+              period: "2026.03 — 2026.06",
+              branch: "feat/rtl-agent",
+              role: "ICU-MUJICA",
+              org: "个人项目",
+              desc: "RTL 自动生成与验证的多 Agent 系统，跑通 Parser / Generator / Verify 端到端样例。"
+            }
+          ]
+        }
+      ],
+      skills: [
+        { key: "专业方向", val: "数字 / 模拟集成电路设计基础、光电混合计算、视觉模型量化与部署" },
+        { key: "模型方法", val: "ConvNeXtV2、检测与分类网络、量化感知训练（QAT）、知识蒸馏、多 Agent 编排" },
+        { key: "编程语言", val: "Python、Verilog" },
+        { key: "框架工具", val: "PyTorch、LangGraph、DeepSeek Harness（Cordis）、Docker；EDA：Yosys、OpenROAD、iverilog、cocotb" }
+      ],
+      awards: [
+        "第十届（2026）全国大学生集成电路创新创业大赛华南赛区二等奖",
+        "DeepSeek Harness 内测开发者",
+        "三阶魔方练习单次最快 9.17 秒，Ao5 最快 12.82 秒"
+      ]
+    };
+
+    const VALID_ROUTES = ["overview", "projects", "notes", "timeline", "friends"];
+    const state = {
+      route: "overview",
+      projectCategory: "全部",
+      expandedProjectId: null,
+      expandedNoteId: SITE_DATA.notes[0] ? SITE_DATA.notes[0].id : null,
+      noteQuery: ""
+    };
+
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "className") node.className = v;
+        else if (k === "textContent") node.textContent = v;
+        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+        else node.setAttribute(k, v);
+      }
+      for (const child of children) {
+        if (child != null) node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+      }
+      return node;
+    }
+
+    function setRoute(route, pushHash = true) {
+      if (!VALID_ROUTES.includes(route)) route = "overview";
+      state.route = route;
+      document.querySelectorAll(".view").forEach(v => {
+        v.classList.toggle("active", v.id === `view-${route}`);
+      });
+      document.querySelectorAll(".nav button").forEach(btn => {
+        if (btn.dataset.route === route) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+      if (pushHash && location.hash !== `#${route}`) {
+        history.replaceState(null, "", `#${route}`);
+      }
+      if (route === "projects") fitTables();
+      window.scrollTo(0, 0);
+    }
+
+    function renderOverview() {
+      document.getElementById("hero-title").textContent = SITE_DATA.name;
+      document.getElementById("hero-alias").textContent = SITE_DATA.alias || "";
+      document.getElementById("hero-bio").textContent = SITE_DATA.bio;
+      document.getElementById("footer-meta").textContent = SITE_DATA.footerMeta;
+
+      const socialBox = document.getElementById("social-links");
+      socialBox.replaceChildren(...SITE_DATA.links.map(item =>
+        el("a", {
+          className: "text-link",
+          href: item.href,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          textContent: item.label
+        })
+      ));
+
+      const projBox = document.getElementById("overview-projects");
+      projBox.replaceChildren(...SITE_DATA.projects.slice(0, 3).map(proj =>
+        el("button", {
+          type: "button",
+          className: "preview-item",
+          onClick: () => {
+            state.expandedProjectId = proj.id;
+            state.projectCategory = "全部";
+            renderProjectFilters();
+            renderProjects();
+            setRoute("projects");
+          }
+        }, [
+          el("div", { className: "preview-top" }, [
+            el("span", { className: "preview-title", textContent: proj.name }),
+            el("span", { className: "preview-meta", textContent: proj.year })
+          ]),
+          el("p", { className: "preview-desc", textContent: proj.summary })
+        ])
+      ));
+
+      const noteBox = document.getElementById("overview-notes");
+      noteBox.replaceChildren(...SITE_DATA.notes.slice(0, 3).map(note => {
+        const inner = [
+          el("div", { className: "preview-top" }, [
+            el("span", { className: "preview-title", textContent: note.title }),
+            el("span", { className: "preview-meta", textContent: note.date.slice(5) })
+          ]),
+          el("p", { className: "preview-desc", textContent: note.summary })
+        ];
+        if (note.pageUrl) {
+          return el("a", { className: "preview-item", href: note.pageUrl }, inner);
+        }
+        if (note.href) {
+          return el("a", {
+            className: "preview-item",
+            href: note.href,
+            target: "_blank",
+            rel: "noopener noreferrer"
+          }, inner);
+        }
+        return el("button", {
+          type: "button",
+          className: "preview-item",
+          onClick: () => {
+            state.expandedNoteId = note.id;
+            state.noteQuery = "";
+            document.getElementById("notes-search").value = "";
+            renderNotes();
+            setRoute("notes");
+          }
+        }, inner);
+      }));
+
+      const nowEl = document.getElementById("now-summary");
+      nowEl.replaceChildren(
+        el("strong", { textContent: "近况" }),
+        document.createTextNode(SITE_DATA.now)
+      );
+    }
+
+    function renderFriends() {
+      document.getElementById("friends-list").replaceChildren(...(SITE_DATA.friends || []).map(item =>
+        el("a", {
+          className: "friend-row",
+          href: item.href,
+          target: "_blank",
+          rel: "noopener noreferrer"
+        }, [
+          el("span", { className: "friend-name", textContent: item.name }),
+          el("span", { className: "friend-desc", textContent: item.desc || "" }),
+          el("span", { className: "friend-url", textContent: item.urlText || item.href })
+        ])
+      ));
+    }
+
+    function renderProjectFilters() {
+      const cats = SITE_DATA.projectCategories || ["全部", ...new Set(SITE_DATA.projects.map(p => p.category))];
+      document.getElementById("project-filters").replaceChildren(...cats.map(cat => {
+        const count = cat === "全部"
+          ? SITE_DATA.projects.length
+          : SITE_DATA.projects.filter(p => p.category === cat).length;
+        return el("button", {
+          type: "button",
+          "aria-pressed": String(state.projectCategory === cat),
+          onClick: () => {
+            state.projectCategory = cat;
+            renderProjectFilters();
+            renderProjects();
+          }
+        }, [
+          document.createTextNode(cat),
+          el("span", { className: "seg-n", textContent: String(count) })
+        ]);
+      }));
+    }
+
+    function renderProjects() {
+      const rows = SITE_DATA.projects.filter(p =>
+        state.projectCategory === "全部" || p.category === state.projectCategory
+      );
+      const frag = document.createDocumentFragment();
+
+      if (!rows.length) {
+        frag.appendChild(el("tr", {}, [
+          el("td", { colspan: "5", className: "empty-state", textContent: "该分类下暂时还没有公开项目。" })
+        ]));
+        document.getElementById("projects-body").replaceChildren(frag);
+        return;
+      }
+
+      rows.forEach(proj => {
+        const isOpen = state.expandedProjectId === proj.id;
+        const toggle = () => {
+          state.expandedProjectId = isOpen ? null : proj.id;
+          renderProjects();
+        };
+
+        frag.appendChild(el("tr", {
+          className: "data-row",
+          "aria-expanded": String(isOpen),
+          onClick: toggle
+        }, [
+          el("td", { className: "nw" }, [el("span", { className: "row-name", textContent: proj.name })]),
+          el("td", { className: "nw", textContent: proj.category }),
+          el("td", { textContent: proj.summary }),
+          el("td", { className: "r nw", textContent: proj.year }),
+          el("td", { className: "r nw", textContent: proj.status })
+        ]));
+
+        if (isOpen) {
+          const actions = [];
+          if (proj.demoUrl) {
+            actions.push(el("a", {
+              className: "text-link",
+              href: proj.demoUrl,
+              onClick: (e) => {
+                if (proj.demoUrl.startsWith("#")) {
+                  e.preventDefault();
+                  setRoute(proj.demoUrl.slice(1));
+                }
+              },
+              textContent: "打开页面"
+            }));
+          }
+          if (proj.repoUrl) {
+            actions.push(el("a", {
+              className: "text-link",
+              href: proj.repoUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              textContent: "查看源码"
+            }));
+          }
+          frag.appendChild(el("tr", { className: "detail-row" }, [
+            el("td", { colspan: "5" }, [
+              el("div", { className: "detail-inner" }, [
+                el("div", {}, [
+                  el("p", { textContent: proj.detail }),
+                  actions.length ? el("div", { className: "detail-actions" }, actions) : null
+                ]),
+                el("div", { className: "detail-meta" }, [
+                  el("div", {}, [el("strong", { textContent: "技术栈：" }), document.createTextNode(proj.stack)]),
+                  el("div", {}, [el("strong", { textContent: "状态：" }), document.createTextNode(proj.status)])
+                ])
+              ])
+            ])
+          ]));
+        }
+      });
+
+      document.getElementById("projects-body").replaceChildren(frag);
+      fitTables();
+    }
+
+    function renderNotes() {
+      const q = state.noteQuery.trim().toLowerCase();
+      const items = SITE_DATA.notes.filter(n => {
+        if (!q) return true;
+        return [n.title, n.summary, ...(n.paragraphs || [])].join(" ").toLowerCase().includes(q);
+      });
+      const list = document.getElementById("notes-list");
+
+      if (!items.length) {
+        list.replaceChildren(el("div", { className: "empty-state", textContent: "没有匹配的笔记。清空关键词即可查看全部。" }));
+        return;
+      }
+
+      list.replaceChildren(...items.map(note => {
+        if (note.pageUrl || note.href) {
+          const isExternal = !note.pageUrl && note.href;
+          return el("article", { className: "note-item" }, [
+            el("a", {
+              className: "note-trigger",
+              href: note.pageUrl || note.href,
+              ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})
+            }, [
+              el("span", { className: "note-date", textContent: note.date }),
+              el("span", {}, [
+                el("span", { className: "note-title", textContent: note.title }),
+                el("span", { className: "note-summary", textContent: note.summary })
+              ]),
+              el("span", { className: "note-read", textContent: note.readTime || "阅读" })
+            ])
+          ]);
+        }
+        const isOpen = state.expandedNoteId === note.id;
+        const bodyNodes = (note.paragraphs || []).map(p => el("p", { textContent: p }));
+        if (note.code) bodyNodes.push(el("pre", { textContent: note.code }));
+
+        return el("article", { className: "note-item" }, [
+          el("button", {
+            type: "button",
+            className: "note-trigger",
+            "aria-expanded": String(isOpen),
+            onClick: () => {
+              state.expandedNoteId = isOpen ? null : note.id;
+              renderNotes();
+            }
+          }, [
+            el("span", { className: "note-date", textContent: note.date }),
+            el("span", {}, [
+              el("span", { className: "note-title", textContent: note.title }),
+              el("span", { className: "note-summary", textContent: note.summary })
+            ]),
+            el("span", { className: "note-read", textContent: isOpen ? "收起" : note.readTime })
+          ]),
+          isOpen ? el("div", { className: "note-body" }, bodyNodes) : null
+        ]);
+      }));
+    }
+
+    function renderTimeline() {
+      const items = SITE_DATA.timeline || [];
+      document.getElementById("timeline-list").replaceChildren(...items.map((item, idx) => {
+        const isEnd = idx === items.length - 1;
+        const branchNodes = (item.children || []).map(ch =>
+          el("div", { className: "wt-branch" }, [
+            el("div", { className: "wt-branch-head" }, [
+              el("span", { className: "tl-role" }, [
+                document.createTextNode(ch.role),
+                ch.org ? el("span", { className: "tl-org", textContent: ch.org }) : null
+              ]),
+              el("span", { className: "wt-period", textContent: ch.period })
+            ]),
+            el("p", { className: "tl-desc", textContent: ch.desc })
+          ])
+        );
+
+        return el("div", { className: `wt-node${isEnd ? " is-end" : ""}` }, [
+          el("div", { className: "wt-rail" }, [
+            el("span", { className: `wt-dot${item.active ? " active" : ""}` })
+          ]),
+          el("div", { className: "wt-body" }, [
+            el("div", { className: "wt-head" }, [
+              el("span", { className: "tl-role" }, [
+                document.createTextNode(item.role),
+                item.org ? el("span", { className: "tl-org", textContent: item.org }) : null
+              ]),
+              el("span", { className: "wt-period", textContent: item.period })
+            ]),
+            el("p", { className: "tl-desc", textContent: item.desc }),
+            branchNodes.length ? el("div", { className: "wt-branches" }, branchNodes) : null
+          ])
+        ]);
+      }));
+
+      document.getElementById("skills-list").replaceChildren(...(SITE_DATA.skills || []).map(item =>
+        el("div", { className: "kv-item" }, [
+          el("span", { className: "kv-key", textContent: item.key }),
+          el("span", { className: "kv-val", textContent: item.val })
+        ])
+      ));
+
+      document.getElementById("awards-list").replaceChildren(...(SITE_DATA.awards || []).map(text =>
+        el("div", { textContent: text })
+      ));
+    }
+
+    function fitTables() {
+      document.querySelectorAll(".table-wrap table").forEach(t => {
+        const heads = [...t.querySelectorAll("thead th")].map(h => h.textContent.trim());
+        t.querySelectorAll("tbody tr.data-row").forEach(tr => {
+          [...tr.children].forEach((td, i) => { td.dataset.label = heads[i] || ""; });
+        });
+        t.classList.remove("is-stacked");
+        const w = t.closest(".table-wrap");
+        const cols = heads.length || 1;
+        if (w && (t.scrollWidth > w.clientWidth + 1 || w.clientWidth / cols < 92)) {
+          t.classList.add("is-stacked");
+        }
+      });
+    }
+
+    function focusMessagePanel() {
+      const panel = document.getElementById("msg-panel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      const subj = document.getElementById("msg-subject");
+      if (subj) setTimeout(() => subj.focus({ preventScroll: true }), 250);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderOverview();
+      renderProjectFilters();
+      renderProjects();
+      renderNotes();
+      renderTimeline();
+      renderFriends();
+
+      document.querySelectorAll("[data-route]").forEach(node => {
+        node.addEventListener("click", (e) => {
+          e.preventDefault();
+          setRoute(node.dataset.route);
+        });
+      });
+
+      document.getElementById("notes-search").addEventListener("input", (e) => {
+        state.noteQuery = e.target.value;
+        renderNotes();
+      });
+      document.getElementById("hero-msg-btn").addEventListener("click", focusMessagePanel);
+      document.getElementById("contact-msg-btn").addEventListener("click", focusMessagePanel);
+
+      /* 底部留言窗口：仅通过匿名转发端点提交，不在前端暴露真实邮箱 */
+      const msgForm = document.getElementById("msg-form");
+      const msgStatus = document.getElementById("msg-status");
+      const msgSubmit = document.getElementById("msg-submit");
+
+      msgForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const subject = document.getElementById("msg-subject").value.trim();
+        const sender = document.getElementById("msg-name").value.trim();
+        const message = document.getElementById("msg-body").value.trim();
+        if (!subject || !sender || !message) {
+          msgStatus.className = "msg-status err";
+          msgStatus.textContent = "请把主题、署名和内容都填写完整。";
+          return;
+        }
+        if (!SITE_DATA.formEndpoint) {
+          msgStatus.className = "msg-status err";
+          msgStatus.textContent = "转发接口尚未配置：请在 SITE_DATA.formEndpoint 中填入匿名转发地址（不会暴露邮箱）。";
+          return;
+        }
+        msgSubmit.disabled = true;
+        msgSubmit.textContent = "发送中…";
+        msgStatus.className = "msg-status";
+        msgStatus.textContent = "";
+        try {
+          const res = await fetch(SITE_DATA.formEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ _subject: subject, name: sender, message, _template: "table", _captcha: "false" })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === "false") {
+            throw new Error(data.message || "提交未完成");
+          }
+          msgStatus.className = "msg-status ok";
+          msgStatus.textContent = "已发送，收到后会尽快回复。";
+          msgForm.reset();
+        } catch {
+          msgStatus.className = "msg-status err";
+          msgStatus.textContent = "发送失败，请稍后重试。";
+        } finally {
+          msgSubmit.disabled = false;
+          msgSubmit.textContent = "发送消息";
+        }
+      });
+
+      const initial = location.hash ? location.hash.slice(1) : "overview";
+      setRoute(initial, false);
+    });
+
+    window.addEventListener("hashchange", () => {
+      const next = location.hash ? location.hash.slice(1) : "overview";
+      setRoute(next, false);
+    });
+    window.addEventListener("resize", fitTables);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitTables);
+    }
+  </script>
+</body>
+</html>
