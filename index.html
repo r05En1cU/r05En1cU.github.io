@@ -468,11 +468,11 @@
       flex-shrink: 0;
     }
 
-    /* 笔记卡片网格（与项目卡片视觉语言统一） */
+    /* 笔记卡片列表（竖向排列，与项目卡片视觉语言统一） */
     .note-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 20px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
       margin-top: 8px;
     }
     .note-card {
