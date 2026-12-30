@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Yaya">
+  <!-- 直角外框（与 techecho-mark.svg 风格统一） -->
+  <rect x="4" y="4" width="24" height="24" fill="none" stroke="#14171A" stroke-width="1.5"/>
+  <!-- 头顶两根呆毛 -->
+  <line x1="14" y1="6.5" x2="14" y2="9.5" stroke="#14171A" stroke-width="1.5"/>
+  <line x1="17.5" y1="7.5" x2="17.5" y2="9.5" stroke="#14171A" stroke-width="1.5"/>
+  <!-- 小鸭子头部轮廓（直角） -->
+  <rect x="9.5" y="9.5" width="13" height="10" fill="#FFFFFF" stroke="#14171A" stroke-width="1.5"/>
+  <!-- 眼睛（直角方块） -->
+  <rect x="12.5" y="12.5" width="2" height="2" fill="#14171A"/>
+  <rect x="17.5" y="12.5" width="2" height="2" fill="#14171A"/>
+  <!-- 陶土色小嘴巴 -->
+  <rect x="14.2" y="15.4" width="3.6" height="2.4" fill="#B25A3D"/>
+  <!-- 破壳蛋壳锯齿（底部填充冷白灰底） -->
+  <polygon points="8,18.5 11.5,20.5 14.5,18.5 17.5,20.5 20.5,18.5 24,20.5 24,25.5 8,25.5" fill="#E8EBEE" stroke="#14171A" stroke-width="1.5" stroke-linejoin="miter"/>
+</svg>
